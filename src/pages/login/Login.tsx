@@ -18,9 +18,11 @@ import {
   shieldCheckmarkOutline,
 } from 'ionicons/icons';
 import './Login.css';
+import { useHistory } from 'react-router-dom';
 import { authService } from '../../services/auth/auth.services'
+import { localSession } from '../../services/config-local-session'
 import { loginDto } from '../../models/authDto';
-
+import ModalSelector from '../../components/modal/ModalSelector';
 
 const HUB = { x: 50, y: 14 };
 
@@ -46,11 +48,29 @@ const NET_PARTICLES = [
 ];
 
 const Login: React.FC = () => {
+  const history = useHistory();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showModal, setShowModal] = useState(false);
+
+  const handleModalConfirm = (value: string) => {
+    if (value === 'PORTAL_ADMIN_WEB') {
+      history.push('/home');
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await authService.logOut(localSession.getAccessToken() ?? '');
+    } catch (error) {
+      console.error('ERROR LOGOUT', error);
+    } finally {
+      history.push('/login');
+    }
+  };
 
   const keyStyle = (index: number) =>
     ({
@@ -71,8 +91,9 @@ const Login: React.FC = () => {
 
     setIsLoading(true);
     try {
-      const response = await authService.login(request);
-      console.log('RESPUESTA FROM LOGIN', response);
+      await authService.login(request);
+      setShowModal(true);
+      
     } catch (err) {
       console.error('ERROR LOGIN', err);
       setError('No se pudo iniciar sesión. Verifica tus credenciales e intenta de nuevo.');
@@ -208,6 +229,18 @@ const Login: React.FC = () => {
           </div>
         </form>
       </IonContent>
+
+      <ModalSelector
+        isOpen={showModal}
+        title="¿A dónde quieres ir?"
+        options={(localSession.getGroups() ?? []).map((group) => ({
+          value: group,
+          label: group,
+        }))}
+        onClose={() => setShowModal(false)}
+        onCancel={handleLogout}
+        onConfirm={handleModalConfirm}
+      />
     </IonPage>
   );
 };

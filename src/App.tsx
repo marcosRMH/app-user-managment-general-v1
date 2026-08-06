@@ -1,5 +1,8 @@
-import { IonApp, setupIonicReact } from '@ionic/react';
+import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
+import { IonReactRouter } from '@ionic/react-router';
+import { Redirect, Route } from 'react-router-dom';
 import Login from './pages/login/Login';
+import Tabs from './pages/tabs/tabs';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -38,7 +41,15 @@ setupIonicReact();
 
 const App: React.FC = () => (
   <IonApp>
-    <Login />
+    <IonReactRouter>
+      <IonRouterOutlet>
+        <Route exact path="/login" component={Login} />
+        <Route path={['/home', '/usuarios']} component={Tabs} />
+        <Route exact path="/">
+          <Redirect to="/login" />
+        </Route>
+      </IonRouterOutlet>
+    </IonReactRouter>
   </IonApp>
 );
 
