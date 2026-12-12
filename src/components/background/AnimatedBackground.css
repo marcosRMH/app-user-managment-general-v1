@@ -1,0 +1,73 @@
+.anim-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--app-bg-gradient);
+}
+
+.anim-bg-grid {
+  position: absolute;
+  inset: -2px;
+  background-image:
+    linear-gradient(var(--app-accent-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--app-accent-soft) 1px, transparent 1px);
+  background-size: 46px 46px;
+  opacity: 0.5;
+  mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+}
+
+.anim-bg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(55px);
+  opacity: 0.9;
+  will-change: transform, opacity;
+}
+
+.anim-bg-orb-1 {
+  width: 320px;
+  height: 320px;
+  top: -120px;
+  left: -60px;
+  background: var(--app-bg-orb-a);
+  animation: orb-drift-a 16s ease-in-out infinite alternate;
+}
+
+.anim-bg-orb-2 {
+  width: 280px;
+  height: 280px;
+  top: 28%;
+  right: -90px;
+  background: var(--app-bg-orb-b);
+  animation: orb-drift-b 19s ease-in-out infinite alternate;
+}
+
+.anim-bg-orb-3 {
+  width: 300px;
+  height: 300px;
+  bottom: -140px;
+  left: 30%;
+  background: var(--app-bg-orb-a);
+  animation: orb-drift-c 22s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift-a {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+  100% { transform: translate(150px, 110px) scale(1.25); opacity: 1; }
+}
+
+@keyframes orb-drift-b {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  100% { transform: translate(-130px, 90px) scale(1.2); opacity: 1; }
+}
+
+@keyframes orb-drift-c {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+  100% { transform: translate(110px, -140px) scale(1.28); opacity: 1; }
+}
+
+/* Note: the drifting backdrop is an explicitly requested feature, so it is not
+   gated behind prefers-reduced-motion. It stays slow and soft by design. */

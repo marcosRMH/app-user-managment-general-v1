@@ -1,0 +1,14 @@
+.theme-toggle {
+  --color: var(--app-accent);
+  --background-hover: var(--app-accent-soft);
+  --border-radius: 10px;
+}
+
+.theme-toggle ion-icon {
+  font-size: 22px;
+  transition: transform 0.35s ease;
+}
+
+.theme-toggle:hover ion-icon {
+  transform: rotate(18deg) scale(1.08);
+}

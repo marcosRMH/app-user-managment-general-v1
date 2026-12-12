@@ -1,97 +1,277 @@
 .user-page {
-  --ion-background-color: #080c15;
+  --ion-background-color: var(--app-bg);
+}
+
+/* Let the fixed animated backdrop show through, with content lifted above it */
+.user-page ion-content {
+  --background: transparent;
+}
+
+.user-search {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  --placeholder-color: var(--app-text-muted);
+  --icon-color: var(--app-text-muted);
+  --border-radius: 999px;
+  --box-shadow: none;
+  position: relative;
+  z-index: 1;
+  padding: 12px 14px 6px;
 }
 
 .user-list {
+  position: relative;
+  z-index: 1;
   background: transparent;
-  padding: 8px 12px;
+  padding: 4px 8px 8px;
+}
+
+/* Minimalist rows: no cards, just a hairline separator per row */
+.user-row {
+  border-bottom: 1px solid var(--app-border-soft);
 }
 
 .user-item {
-  --background: rgba(255, 255, 255, 0.04);
-  --border-radius: 12px;
-  --padding-start: 12px;
-  --padding-end: 12px;
-  --inner-padding-end: 12px;
-  margin-bottom: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
+  --background: transparent;
+  --padding-start: 10px;
+  --padding-end: 4px;
+  --inner-padding-end: 4px;
+  --min-height: 66px;
 }
 
 .user-item::part(native) {
   background: transparent;
 }
 
+.user-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Expand chevron (separate from the ⋮ options menu) */
+.user-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.25s ease;
+}
+
+.user-chevron:hover {
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+}
+
+.user-chevron ion-icon {
+  font-size: 18px;
+}
+
+.user-chevron-open {
+  color: var(--app-accent);
+  transform: rotate(180deg);
+}
+
+/* Expanded properties panel — unfolds like an accordion */
+.user-detail {
+  padding: 2px 14px 16px 62px;
+  overflow: hidden;
+  transform-origin: top;
+  animation: user-detail-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes user-detail-in {
+  from {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    max-height: 420px;
+    padding-top: 2px;
+    padding-bottom: 16px;
+    transform: translateY(0);
+  }
+}
+
+.user-detail dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-soft);
+}
+
+.user-detail dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.user-detail dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--app-text-muted);
+}
+
+.user-detail dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--app-text);
+  text-align: right;
+  word-break: break-word;
+}
+
 .user-avatar {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: #f8fafc;
-  font-size: 15px;
+  color: #ffffff;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .user-label h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-  color: #f1f5f9;
-  font-size: 16px;
+  color: var(--app-text-strong);
+  font-size: 15px;
   font-weight: 600;
 }
 
 .user-label p {
-  margin: 4px 0 0;
-  color: rgba(148, 163, 184, 0.8);
+  margin: 3px 0 0;
+  color: var(--app-text-muted);
   font-size: 13px;
 }
 
-.user-badge {
-  --background: rgba(34, 211, 238, 0.12);
-  --color: #22d3ee;
-  font-weight: 600;
-  font-size: 11px;
-  border: 1px solid rgba(34, 211, 238, 0.25);
-  padding: 4px 8px;
-  border-radius: 999px;
+/* Status as a small dot instead of a loud badge */
+.user-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .user-status-active {
-  --background: rgba(34, 197, 94, 0.12);
-  --color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: var(--app-success);
+  box-shadow: 0 0 0 3px var(--app-success-soft);
 }
 
 .user-status-inactive {
-  --background: rgba(248, 113, 113, 0.12);
-  --color: #f87171;
-  border: 1px solid rgba(248, 113, 113, 0.25);
+  background: var(--app-text-muted);
+  box-shadow: 0 0 0 3px var(--app-border);
+}
+
+/* Options (ellipsis) button */
+.user-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.user-menu-btn:hover {
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+}
+
+.user-menu-btn ion-icon {
+  font-size: 20px;
 }
 
 .user-empty {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 48px 24px;
-  color: rgba(148, 163, 184, 0.7);
+  color: var(--app-text-muted);
   text-align: center;
 }
 
-.user-skeleton-item {
-  --background: rgba(255, 255, 255, 0.04);
-  --border-radius: 12px;
-  margin-bottom: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-}
-
 .user-skeleton-avatar {
-  --background: rgba(255, 255, 255, 0.08);
+  --background: var(--app-border);
 }
 
 .user-skeleton-line {
-  --background: rgba(255, 255, 255, 0.08);
+  --background: var(--app-border);
+}
+
+.user-fab {
+  --background: var(--app-accent-strong);
+  --background-activated: var(--app-accent-strong);
+  --background-hover: var(--app-accent-strong);
+  --color: var(--app-accent-contrast);
+  --box-shadow: 0 10px 24px var(--app-accent-glow);
+}
+
+/* Options dropdown */
+.user-menu-popover {
+  --background: var(--app-surface-2);
+  --width: 210px;
+  --border-radius: 14px;
+  --box-shadow: var(--app-shadow-modal);
+}
+
+.user-menu-content {
+  --background: var(--app-surface-2);
+}
+
+.user-menu-list {
+  background: transparent;
+  padding: 6px;
+}
+
+.user-menu-list ion-item {
+  --background: transparent;
+  --background-hover: var(--app-accent-soft);
+  --color: var(--app-text);
+  --min-height: 44px;
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+  --border-radius: 10px;
+  font-size: 14px;
+}
+
+.user-menu-list ion-item ion-icon {
+  color: var(--app-text-muted);
+  font-size: 18px;
+}
+
+.user-menu-danger {
+  --color: var(--app-danger);
+}
+
+.user-menu-danger ion-icon {
+  color: var(--app-danger) !important;
 }

@@ -21,8 +21,9 @@ import './Login.css';
 import { useHistory } from 'react-router-dom';
 import { authService } from '../../services/auth/auth.services'
 import { localSession } from '../../services/config-local-session'
-import { loginDto } from '../../models/authDto';
+import { loginDto, requiresPasswordChange } from '../../models/authDto';
 import ModalSelector from '../../components/modal/ModalSelector';
+import ModalChangePassword from '../../components/modal/ModalChangePassword';
 
 const HUB = { x: 50, y: 14 };
 
@@ -55,6 +56,7 @@ const Login: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [showModal, setShowModal] = useState(false);
+  const [passwordChange, setPasswordChange] = useState<{ userName: string; session: string } | null>(null);
 
   const handleModalConfirm = (value: string) => {
     if (value === 'PORTAL_ADMIN_WEB') {
@@ -91,14 +93,32 @@ const Login: React.FC = () => {
 
     setIsLoading(true);
     try {
-      await authService.login(request);
-      setShowModal(true);
-      
+      const response = await authService.login(request);
+      const data = response.data?.data;
+
+      if (requiresPasswordChange(data)) {
+        // Temporary password: send the user through the change-password flow.
+        setPasswordChange({ userName: data.userName, session: data.session });
+      } else {
+        setShowModal(true);
+      }
     } catch (err) {
       console.error('ERROR LOGIN', err);
       setError('No se pudo iniciar sesión. Verifica tus credenciales e intenta de nuevo.');
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handlePasswordChanged = () => {
+    // A session is now stored. If the user belongs to groups, let them choose a
+    // destination; otherwise (e.g. a freshly onboarded user) go straight in.
+    setPasswordChange(null);
+    const groups = localSession.getGroups() ?? [];
+    if (groups.length > 0) {
+      setShowModal(true);
+    } else {
+      history.push('/home');
     }
   };
 
@@ -229,6 +249,14 @@ const Login: React.FC = () => {
           </div>
         </form>
       </IonContent>
+
+      <ModalChangePassword
+        isOpen={!!passwordChange}
+        userName={passwordChange?.userName ?? ''}
+        session={passwordChange?.session ?? ''}
+        onClose={() => setPasswordChange(null)}
+        onSuccess={handlePasswordChanged}
+      />
 
       <ModalSelector
         isOpen={showModal}

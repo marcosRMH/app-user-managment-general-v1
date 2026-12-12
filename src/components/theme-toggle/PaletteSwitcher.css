@@ -1,0 +1,27 @@
+.palette-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.palette-swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 1px var(--app-border);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.palette-swatch:hover {
+  transform: scale(1.12);
+}
+
+.palette-swatch-active {
+  border-color: var(--app-surface-2);
+  box-shadow: 0 0 0 2px var(--app-accent);
+  transform: scale(1.08);
+}

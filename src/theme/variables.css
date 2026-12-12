@@ -1,2 +1,197 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+/**
+ * Design tokens
+ * -----------------------------------------------------
+ * Light theme lives in :root (the default), dark theme overrides it under
+ * the .ion-palette-dark class (added to <html> by the theme toggle and by
+ * the inline boot script in index.html). This keeps the app in step with
+ * Ionic's own dark.class.css palette, which is scoped to the same class.
+ *
+ * Use the --app-* tokens in component CSS instead of hardcoded hex values
+ * so every surface follows the active theme.
+ */
+
+:root {
+  /* Brand accent (cyan / teal) */
+  --app-accent: #0891b2;
+  --app-accent-strong: #0e7490;
+  --app-accent-contrast: #ffffff;
+  --app-accent-soft: rgba(8, 145, 178, 0.1);
+  --app-accent-border: rgba(8, 145, 178, 0.28);
+  --app-accent-glow: rgba(8, 145, 178, 0.14);
+
+  /* Surfaces & backgrounds (light default = palette A — cyan + indigo).
+     Palette B/C overrides live at the end of this file. */
+  --app-bg: #e6edf4;
+  --app-bg-gradient:
+    radial-gradient(circle at 16% 12%, rgba(6, 182, 212, 0.2), transparent 46%),
+    radial-gradient(circle at 86% 18%, rgba(99, 102, 241, 0.16), transparent 46%),
+    linear-gradient(180deg, #eef3f9 0%, #dde7f0 60%, #eef3f9 100%);
+  --app-bg-orb-a: rgba(6, 182, 212, 0.32);
+  --app-bg-orb-b: rgba(99, 102, 241, 0.24);
+  --app-surface: #ffffff;
+  --app-surface-2: #f8fafc;
+  --app-surface-raised: #ffffff;
+  --app-surface-translucent: rgba(255, 255, 255, 0.72);
+  --app-input-fill: #ffffff;
+  --app-border: rgba(15, 23, 42, 0.1);
+  --app-border-soft: rgba(15, 23, 42, 0.06);
+
+  /* Text */
+  --app-text-strong: #0f172a;
+  --app-text: #1e293b;
+  --app-text-muted: #64748b;
+
+  /* Status */
+  --app-success: #059669;
+  --app-success-soft: rgba(5, 150, 105, 0.12);
+  --app-success-border: rgba(5, 150, 105, 0.28);
+  --app-danger: #dc2626;
+  --app-danger-soft: rgba(220, 38, 38, 0.1);
+  --app-danger-border: rgba(220, 38, 38, 0.3);
+  --app-danger-text: #dc2626;
+
+  /* Elevation */
+  --app-shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --app-shadow-modal: 0 24px 50px rgba(15, 23, 42, 0.18);
+
+  /* Ionic base variables follow the theme */
+  --ion-background-color: var(--app-bg);
+  --ion-background-color-rgb: 238, 242, 247;
+  --ion-text-color: var(--app-text);
+  --ion-text-color-rgb: 30, 41, 59;
+  --ion-color-primary: var(--app-accent);
+  --ion-color-primary-shade: var(--app-accent-strong);
+  --ion-color-primary-tint: #22d3ee;
+  --ion-color-primary-contrast: #ffffff;
+}
+
+.ion-palette-dark {
+  /* Brand accent (cyan / teal) */
+  --app-accent: #22d3ee;
+  --app-accent-strong: #0891b2;
+  --app-accent-contrast: #ffffff;
+  --app-accent-soft: rgba(34, 211, 238, 0.12);
+  --app-accent-border: rgba(34, 211, 238, 0.25);
+  --app-accent-glow: rgba(6, 182, 212, 0.16);
+
+  /* Surfaces & backgrounds (dark default = palette A — cyan + indigo).
+     Palette B/C overrides live at the end of this file. */
+  --app-bg: #05070d;
+  --app-bg-gradient:
+    radial-gradient(circle at 50% -10%, rgba(6, 182, 212, 0.16), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.12), transparent 50%),
+    linear-gradient(180deg, #05070d 0%, #080c15 60%, #05070d 100%);
+  --app-bg-orb-a: rgba(6, 182, 212, 0.28);
+  --app-bg-orb-b: rgba(99, 102, 241, 0.26);
+  --app-surface: rgba(255, 255, 255, 0.04);
+  --app-surface-2: #080c15;
+  --app-surface-raised: #121a28;
+  --app-surface-translucent: rgba(8, 12, 20, 0.72);
+  --app-input-fill: #0c121c;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-border-soft: rgba(255, 255, 255, 0.06);
+
+  /* Text */
+  --app-text-strong: #f1f5f9;
+  --app-text: #e2e8f0;
+  --app-text-muted: rgba(148, 163, 184, 0.8);
+
+  /* Status */
+  --app-success: #4ade80;
+  --app-success-soft: rgba(34, 197, 94, 0.12);
+  --app-success-border: rgba(34, 197, 94, 0.25);
+  --app-danger: #f87171;
+  --app-danger-soft: rgba(248, 113, 113, 0.12);
+  --app-danger-border: rgba(248, 113, 113, 0.25);
+  --app-danger-text: #fda4af;
+
+  /* Elevation */
+  --app-shadow-card: 0 20px 40px rgba(0, 0, 0, 0.45);
+  --app-shadow-modal: 0 24px 50px rgba(0, 0, 0, 0.5);
+
+  /* Ionic base variables follow the theme */
+  --ion-background-color: var(--app-bg);
+  --ion-background-color-rgb: 5, 7, 13;
+  --ion-text-color: var(--app-text);
+  --ion-text-color-rgb: 226, 232, 240;
+  --ion-color-primary: var(--app-accent);
+  --ion-color-primary-shade: var(--app-accent-strong);
+  --ion-color-primary-tint: #67e8f9;
+  --ion-color-primary-contrast: #05070d;
+}
+
+/**
+ * Background palettes (A = default, in :root / .ion-palette-dark above).
+ * The palette only drives the decorative backdrop (bg + orbs); the cyan/teal
+ * brand accent stays constant. data-palette is set on <html> by ThemeProvider.
+ * Light rules guard against .ion-palette-dark so they never leak into dark mode.
+ */
+
+/* Palette B — cyan + warm amber (light) */
+:root:not(.ion-palette-dark)[data-palette='b'] {
+  --app-bg: #eceef2;
+  --app-bg-gradient:
+    radial-gradient(circle at 16% 12%, rgba(6, 182, 212, 0.2), transparent 46%),
+    radial-gradient(circle at 86% 18%, rgba(245, 158, 11, 0.18), transparent 46%),
+    linear-gradient(180deg, #f1f4f8 0%, #e5e9ef 60%, #f1f4f8 100%);
+  --app-bg-orb-a: rgba(6, 182, 212, 0.32);
+  --app-bg-orb-b: rgba(245, 158, 11, 0.26);
+}
+
+/* Palette B — cyan + warm amber (dark) */
+:root.ion-palette-dark[data-palette='b'] {
+  --app-bg-gradient:
+    radial-gradient(circle at 50% -10%, rgba(6, 182, 212, 0.16), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.1), transparent 50%),
+    linear-gradient(180deg, #05070d 0%, #080c15 60%, #05070d 100%);
+  --app-bg-orb-a: rgba(6, 182, 212, 0.28);
+  --app-bg-orb-b: rgba(245, 158, 11, 0.22);
+}
+
+/* Palette C — saturated teal monochrome (light) */
+:root:not(.ion-palette-dark)[data-palette='c'] {
+  --app-bg: #e4edf1;
+  --app-bg-gradient:
+    radial-gradient(circle at 16% 12%, rgba(8, 145, 178, 0.24), transparent 46%),
+    radial-gradient(circle at 86% 18%, rgba(45, 212, 191, 0.2), transparent 46%),
+    linear-gradient(180deg, #ecf4f7 0%, #d9e7ec 60%, #ecf4f7 100%);
+  --app-bg-orb-a: rgba(8, 145, 178, 0.36);
+  --app-bg-orb-b: rgba(45, 212, 191, 0.3);
+}
+
+/* Palette C — saturated teal monochrome (dark) */
+:root.ion-palette-dark[data-palette='c'] {
+  --app-bg-gradient:
+    radial-gradient(circle at 50% -10%, rgba(8, 145, 178, 0.18), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(45, 212, 191, 0.12), transparent 50%),
+    linear-gradient(180deg, #05070d 0%, #080c15 60%, #05070d 100%);
+  --app-bg-orb-a: rgba(8, 145, 178, 0.3);
+  --app-bg-orb-b: rgba(45, 212, 191, 0.24);
+}
+
+/* Smooth the transition when the theme flips */
+body,
+ion-content,
+ion-toolbar,
+ion-item,
+ion-tab-bar {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/**
+ * Neutralize the browser autofill highlight on known-user fields.
+ * ion-input is scoped (not shadow DOM), so .native-input is reachable here.
+ * The opaque inset box-shadow paints over the browser's default fill colour.
+ */
+.native-input:-webkit-autofill,
+.native-input:-webkit-autofill:hover,
+.native-input:-webkit-autofill:focus,
+.native-input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--app-text-strong);
+  -webkit-box-shadow: 0 0 0 1000px var(--app-input-fill) inset;
+  box-shadow: 0 0 0 1000px var(--app-input-fill) inset;
+  caret-color: var(--app-text-strong);
+  border-radius: inherit;
+  /* Defer the autofill background repaint effectively forever */
+  transition: background-color 9999s ease-in-out 0s;
+}

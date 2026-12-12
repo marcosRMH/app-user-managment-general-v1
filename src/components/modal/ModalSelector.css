@@ -6,10 +6,8 @@
 
 .modal-selector::part(content) {
   border-radius: 24px;
-  background:
-    radial-gradient(circle at 50% -10%, rgba(6, 182, 212, 0.16), transparent 55%),
-    linear-gradient(180deg, #05070d 0%, #080c15 60%, #05070d 100%);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  background: var(--app-bg-gradient);
+  box-shadow: var(--app-shadow-modal);
 }
 
 .modal-selector-header {
@@ -21,7 +19,7 @@
 }
 
 .modal-selector-title {
-  color: #f8fafc;
+  color: var(--app-text-strong);
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -38,14 +36,14 @@
 }
 
 .modal-selector-item {
-  --background: rgba(255, 255, 255, 0.04);
+  --background: var(--app-surface);
   --border-radius: 12px;
   --padding-start: 16px;
   --padding-end: 16px;
   --inner-padding-end: 16px;
-  --highlight-color-focused: #22d3ee;
+  --highlight-color-focused: var(--app-accent);
   margin-bottom: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--app-border);
   border-radius: 12px;
 }
 
@@ -59,20 +57,20 @@
 
 .modal-selector-label h2 {
   margin: 0;
-  color: #f1f5f9;
+  color: var(--app-text-strong);
   font-size: 16px;
   font-weight: 600;
 }
 
 .modal-selector-label p {
   margin: 4px 0 0;
-  color: rgba(148, 163, 184, 0.8);
+  color: var(--app-text-muted);
   font-size: 13px;
 }
 
 .modal-selector-radio {
-  --color: rgba(148, 163, 184, 0.5);
-  --color-checked: #22d3ee;
+  --color: var(--app-text-muted);
+  --color-checked: var(--app-accent);
 }
 
 .modal-selector-footer {
@@ -84,9 +82,10 @@
 
 .modal-selector-confirm {
   --border-radius: 12px;
-  --background: #0891b2;
-  --background-activated: #0e7490;
-  --background-hover: #0e7490;
+  --background: var(--app-accent-strong);
+  --background-activated: var(--app-accent-strong);
+  --background-hover: var(--app-accent-strong);
+  --color: var(--app-accent-contrast);
   font-weight: 600;
   letter-spacing: 0.01em;
 }
@@ -96,6 +95,6 @@
 }
 
 .modal-selector-cancel {
-  --color: rgba(148, 163, 184, 0.9);
+  --color: var(--app-text-muted);
   font-weight: 500;
 }

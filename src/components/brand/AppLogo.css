@@ -1,0 +1,52 @@
+.app-logo {
+  display: block;
+  overflow: visible;
+}
+
+/* Variant 1 — Guardian */
+.app-logo-animated .logo-pulse {
+  transform-origin: 32px 29px;
+  animation: logo-pulse 2.8s ease-out infinite;
+}
+
+@keyframes logo-pulse {
+  0% { transform: scale(0.65); opacity: 0.55; }
+  70% { transform: scale(1.15); opacity: 0; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+/* Variant 2 — Nexus */
+.app-logo-animated .logo-node {
+  transform-origin: center;
+  animation: logo-node-pulse 2.6s ease-in-out infinite;
+}
+
+.app-logo-animated .logo-node-b { animation-delay: 0.5s; }
+.app-logo-animated .logo-node-c { animation-delay: 1s; }
+
+@keyframes logo-node-pulse {
+  0%, 100% { opacity: 0.5; r: 3.2px; }
+  50% { opacity: 1; r: 4.2px; }
+}
+
+/* Variant 3 — Access Ring */
+.app-logo-animated .logo-ring {
+  transform-origin: 32px 32px;
+  animation: logo-spin 14s linear infinite;
+}
+
+.app-logo-animated .logo-badge {
+  transform-origin: 49px 49px;
+  animation: logo-badge-pop 2.8s ease-in-out infinite;
+}
+
+@keyframes logo-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes logo-badge-pop {
+  0%, 70%, 100% { transform: scale(1); }
+  80% { transform: scale(1.14); }
+}
+

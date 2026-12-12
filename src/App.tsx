@@ -28,8 +28,9 @@ import '@ionic/react/css/display.css';
  */
 
 /* import '@ionic/react/css/palettes/dark.always.css'; */
-/* import '@ionic/react/css/palettes/dark.class.css'; */
-import '@ionic/react/css/palettes/dark.system.css';
+/* Class-based dark mode: toggled via the .ion-palette-dark class on <html>
+   by ThemeProvider / ThemeToggle. Defaults to dark (see index.html boot script). */
+import '@ionic/react/css/palettes/dark.class.css';
 
 /* Theme variables */
 import './theme/variables.css';
@@ -37,20 +38,24 @@ import './theme/variables.css';
 /* Tailwind CSS + custom animations */
 import './theme/tailwind.css';
 
+import { ThemeProvider } from './theme/ThemeContext';
+
 setupIonicReact();
 
 const App: React.FC = () => (
-  <IonApp>
-    <IonReactRouter>
-      <IonRouterOutlet>
-        <Route exact path="/login" component={Login} />
-        <Route path={['/home', '/usuarios']} component={Tabs} />
-        <Route exact path="/">
-          <Redirect to="/login" />
-        </Route>
-      </IonRouterOutlet>
-    </IonReactRouter>
-  </IonApp>
+  <ThemeProvider>
+    <IonApp>
+      <IonReactRouter>
+        <IonRouterOutlet>
+          <Route exact path="/login" component={Login} />
+          <Route path={['/home', '/usuarios', '/portafolio']} component={Tabs} />
+          <Route exact path="/">
+            <Redirect to="/login" />
+          </Route>
+        </IonRouterOutlet>
+      </IonReactRouter>
+    </IonApp>
+  </ThemeProvider>
 );
 
 export default App;

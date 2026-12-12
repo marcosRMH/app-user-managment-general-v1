@@ -8,10 +8,11 @@ import {
   IonTabButton,
   IonTabs,
 } from '@ionic/react';
-import { homeOutline, logOutOutline, peopleOutline } from 'ionicons/icons';
+import { briefcaseOutline, homeOutline, logOutOutline, peopleOutline } from 'ionicons/icons';
 import { Redirect, Route, useHistory } from 'react-router-dom';
 import Home from '../home/home';
 import User from '../user/user';
+import Portfolio from '../portfolio/portfolio';
 import ModalLogout from '../../components/modal/modal-logout';
 import { authService } from '../../services/auth/auth.services';
 import { localSession } from '../../services/config-local-session';
@@ -45,6 +46,7 @@ const Tabs: React.FC = () => {
         <Redirect exact path="/" to="/home" />
         <Route exact path="/home" component={Home} />
         <Route exact path="/usuarios" component={User} />
+        <Route exact path="/portafolio" component={Portfolio} />
       </IonRouterOutlet>
 
       <IonTabBar slot="bottom" className="tabs-bar">
@@ -55,6 +57,10 @@ const Tabs: React.FC = () => {
         <IonTabButton tab="usuarios" href="/usuarios">
           <IonIcon icon={peopleOutline} />
           <IonLabel>Usuarios</IonLabel>
+        </IonTabButton>
+        <IonTabButton tab="portafolio" href="/portafolio">
+          <IonIcon icon={briefcaseOutline} />
+          <IonLabel>Portafolio</IonLabel>
         </IonTabButton>
         <IonTabButton
           tab="logout"

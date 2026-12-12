@@ -25,6 +25,24 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      /* Apply the saved theme + palette before the app renders to avoid a flash.
+         Defaults: dark theme, palette 'a'. */
+      (function () {
+        try {
+          var saved = localStorage.getItem('app-theme');
+          if (saved !== 'light') {
+            document.documentElement.classList.add('ion-palette-dark');
+          }
+          var palette = localStorage.getItem('app-palette');
+          document.documentElement.dataset.palette =
+            palette === 'b' || palette === 'c' ? palette : 'a';
+        } catch (e) {
+          document.documentElement.classList.add('ion-palette-dark');
+          document.documentElement.dataset.palette = 'a';
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

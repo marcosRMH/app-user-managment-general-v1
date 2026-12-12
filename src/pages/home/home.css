@@ -1,0 +1,233 @@
+.home-page {
+  --ion-background-color: var(--app-bg);
+}
+
+/* Let the fixed animated backdrop show through the content surface */
+.home-page ion-content {
+  --background: transparent;
+}
+
+.home-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 18px 32px;
+}
+
+/* Hero */
+.home-hero {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.home-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 108px;
+  height: 108px;
+  margin-bottom: 14px;
+  border-radius: 24px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-accent-border);
+  box-shadow: var(--app-shadow-card);
+}
+
+/* Logo proposal switcher */
+.home-proposals {
+  margin-bottom: 24px;
+}
+
+.home-proposals-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--app-text-muted);
+  text-align: center;
+}
+
+.home-proposals-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.home-proposal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px;
+  border-radius: 14px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.home-proposal:hover {
+  transform: translateY(-2px);
+}
+
+.home-proposal-active {
+  border-color: var(--app-accent);
+  color: var(--app-text-strong);
+  box-shadow: 0 0 0 1px var(--app-accent-border), var(--app-shadow-card);
+}
+
+.home-eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-accent);
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--app-text-strong);
+}
+
+.home-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--app-text-muted);
+}
+
+/* Stat grid */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-card);
+}
+
+.home-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  border: 1px solid var(--app-accent-border);
+}
+
+.home-stat-icon ion-icon {
+  font-size: 20px;
+}
+
+.home-stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--app-text-strong);
+}
+
+.home-stat-label {
+  font-size: 13px;
+  color: var(--app-text-muted);
+}
+
+.home-stat-success .home-stat-icon {
+  background: var(--app-success-soft);
+  color: var(--app-success);
+  border-color: var(--app-success-border);
+}
+
+.home-stat-danger .home-stat-icon {
+  background: var(--app-danger-soft);
+  color: var(--app-danger);
+  border-color: var(--app-danger-border);
+}
+
+/* Call to action */
+.home-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-card);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  animation-delay: 360ms;
+}
+
+.home-cta:hover {
+  transform: translateY(-2px);
+  border-color: var(--app-accent-border);
+}
+
+.home-cta:active {
+  transform: translateY(0);
+}
+
+.home-cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  border: 1px solid var(--app-accent-border);
+}
+
+.home-cta-icon ion-icon {
+  font-size: 22px;
+}
+
+.home-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.home-cta-text strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--app-text-strong);
+}
+
+.home-cta-text small {
+  font-size: 12.5px;
+  color: var(--app-text-muted);
+}
+
+.home-cta-arrow {
+  font-size: 18px;
+  color: var(--app-text-muted);
+  flex-shrink: 0;
+}

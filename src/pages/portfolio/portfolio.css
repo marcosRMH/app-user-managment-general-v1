@@ -1,0 +1,332 @@
+.portfolio-page {
+  --ion-background-color: var(--app-bg);
+}
+
+.portfolio-page ion-content {
+  --background: transparent;
+}
+
+.pf-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+
+/* Header + language switch */
+.pf-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.pf-eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--app-accent);
+}
+
+.pf-head h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--app-text-strong);
+}
+
+.pf-lang {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+}
+
+.pf-lang-btn {
+  min-width: 42px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.pf-lang-active {
+  background: var(--app-accent-strong);
+  color: var(--app-accent-contrast);
+}
+
+/* States */
+.pf-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 60px 24px;
+  color: var(--app-text-muted);
+  text-align: center;
+}
+
+.pf-state ion-spinner {
+  color: var(--app-accent);
+}
+
+.pf-state-error ion-icon {
+  font-size: 40px;
+  color: var(--app-danger);
+}
+
+/* Sections */
+.pf-section {
+  margin-bottom: 22px;
+}
+
+.pf-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pf-section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--app-accent-soft);
+  border: 1px solid var(--app-accent-border);
+  color: var(--app-accent);
+}
+
+.pf-section-icon ion-icon {
+  font-size: 18px;
+}
+
+.pf-section-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--app-text-strong);
+}
+
+.pf-section-action {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--app-surface-raised);
+  border: 1px solid var(--app-accent-border);
+  color: var(--app-accent);
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.pf-section-action:hover {
+  background: var(--app-accent-soft);
+  transform: translateY(-1px);
+}
+
+.pf-section-action ion-icon {
+  font-size: 19px;
+}
+
+.pf-about-draft {
+  border-color: var(--app-accent-border);
+  border-style: dashed;
+  background: var(--app-accent-soft);
+}
+
+.pf-draft-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pf-about {
+  margin: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--app-surface-raised);
+  border: 1px solid var(--app-border);
+  color: var(--app-text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Skills */
+.pf-skill-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.pf-skill-group h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-text-muted);
+  text-transform: capitalize;
+}
+
+.pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pf-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--app-surface-raised);
+  border: 1px solid var(--app-border);
+  color: var(--app-text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.pf-chip-accent {
+  background: var(--app-accent-soft);
+  border-color: var(--app-accent-border);
+  color: var(--app-accent);
+}
+
+/* Cards (experience / projects / gallery) */
+.pf-cards {
+  display: grid;
+  gap: 12px;
+}
+
+.pf-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--app-surface-raised);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-card);
+}
+
+.pf-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pf-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--app-text-strong);
+}
+
+.pf-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
+}
+
+.pf-time {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-accent);
+  white-space: nowrap;
+}
+
+.pf-card .pf-chips {
+  margin-top: 12px;
+}
+
+.pf-img-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--app-accent-soft);
+  border: 1px solid var(--app-accent-border);
+  color: var(--app-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pf-img-tag ion-icon {
+  font-size: 15px;
+}
+
+/* FAB */
+.pf-fab {
+  --background: var(--app-accent-strong);
+  --background-activated: var(--app-accent-strong);
+  --background-hover: var(--app-accent-strong);
+  --color: var(--app-accent-contrast);
+  --box-shadow: 0 10px 24px var(--app-accent-glow);
+}
+
+/* Draft (preview) entries */
+.pf-card-draft,
+.pf-skill-group-draft {
+  border-color: var(--app-accent-border);
+  border-style: dashed;
+  background: var(--app-accent-soft);
+}
+
+.pf-draft-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pf-draft-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--app-accent);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-accent-border);
+}
+
+.pf-draft-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.pf-draft-remove:hover {
+  background: var(--app-danger-soft);
+  color: var(--app-danger);
+}
+
+.pf-draft-remove ion-icon {
+  font-size: 17px;
+}

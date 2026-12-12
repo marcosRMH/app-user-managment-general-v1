@@ -1,17 +1,24 @@
 .tabs-bar {
-  --background: #080c15;
-  --ion-tab-bar-background: #080c15;
-  --color: rgba(148, 163, 184, 0.8);
-  --color-selected: #22d3ee;
-  --border: 1px solid rgba(34, 211, 238, 0.12);
+  --background: transparent;
+  --ion-tab-bar-background: transparent;
+  --color: var(--app-text-muted);
+  --color-selected: var(--app-accent);
+  --border: 0;
   height: 62px;
   padding-top: 4px;
   padding-bottom: 6px;
+  border-top: 1px solid var(--app-border-soft);
+  /* Self-contained tint echoing the page's palette orbs, so the footer
+     stays in sync with the theme without relying on layers behind it. */
+  background:
+    radial-gradient(150% 300% at 78% 170%, var(--app-bg-orb-b), transparent 58%),
+    radial-gradient(150% 320% at 22% 170%, var(--app-bg-orb-a), transparent 60%),
+    var(--app-bg);
 }
 
 .tabs-bar ion-tab-button {
-  --color: rgba(148, 163, 184, 0.8);
-  --color-selected: #22d3ee;
+  --color: var(--app-text-muted);
+  --color-selected: var(--app-accent);
   font-weight: 500;
 }
 
@@ -20,10 +27,10 @@
 }
 
 .tabs-bar-logout {
-  --color: rgba(248, 113, 113, 0.85);
-  --color-selected: #f87171;
+  --color: var(--app-danger);
+  --color-selected: var(--app-danger);
 }
 
 .tabs-bar-logout ion-icon {
-  color: #f87171;
+  color: var(--app-danger);
 }

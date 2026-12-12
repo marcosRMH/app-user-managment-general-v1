@@ -1,0 +1,26 @@
+.app-header::after {
+  /* Replace Ionic's default header shadow with a themed hairline */
+  background-image: none;
+}
+
+.app-toolbar {
+  --background: var(--app-surface-translucent);
+  --color: var(--app-text-strong);
+  --border-color: var(--app-border-soft);
+  --border-width: 0 0 1px 0;
+  --border-style: solid;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.app-toolbar-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px 0 12px;
+}
+
+.app-toolbar-logout {
+  --color: var(--app-danger);
+  font-weight: 500;
+}
