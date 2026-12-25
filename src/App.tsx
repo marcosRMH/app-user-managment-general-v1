@@ -42,10 +42,14 @@ import { ThemeProvider } from './theme/ThemeContext';
 
 setupIonicReact();
 
+// Vite injects BASE_URL ('/' in dev, '/app-user-managment-general-v1/' in the
+// GitHub Pages build). react-router expects a basename with no trailing slash.
+const ROUTER_BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const App: React.FC = () => (
   <ThemeProvider>
     <IonApp>
-      <IonReactRouter>
+      <IonReactRouter basename={ROUTER_BASENAME}>
         <IonRouterOutlet>
           <Route exact path="/login" component={Login} />
           <Route path={['/home', '/usuarios', '/portafolio']} component={Tabs} />

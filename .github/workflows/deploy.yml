@@ -1,0 +1,68 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate environment
+        run: node scripts/generate-env.mjs
+        env:
+          VITE_URL_AUTH_API: ${{ vars.VITE_URL_AUTH_API }}
+          VITE_URL_USERS_API: ${{ vars.VITE_URL_USERS_API }}
+          VITE_URL_PORTFOLIO_API: ${{ vars.VITE_URL_PORTFOLIO_API }}
+          VITE_ENC_KEY: ${{ vars.VITE_ENC_KEY }}
+      - name: Build
+        run: npm run build -- --base=/app-user-managment-general-v1/
+      - name: SPA fallback (404)
+        run: cp dist/index.html dist/404.html
+      - name: Upload site
+        uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: site
+          path: dist
+          retention-days: 7
+
+  publish:
+    name: Publish to gh-pages
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: produccion
+    steps:
+      - name: Download site
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Publish to the gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./site
+          user_name: 'github-actions[bot]'
+          user_email: '41898282+github-actions[bot]@users.noreply.github.com'
+          commit_message: 'Deploy ${{ github.sha }}'
